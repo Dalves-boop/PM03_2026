@@ -1,0 +1,27 @@
+﻿namespace PM03.Client;
+
+internal enum FieldKind { Text, Integer, Amount, Percent, Date, Birth, Phone, Inn, Bank, Foreign, Period, Photo }
+internal sealed record FieldBinding(string Key, string Label, FieldKind Kind, Control Control,
+    int MaxLength, decimal Minimum, bool Optional, string? Lookup);
+internal sealed record ListItem(int Id, string Name)
+{
+    public override string ToString() => Name;
+}
+internal static class Ticket
+{
+    public const int Number = 3;
+    public const string Resource = "books";
+    public const int ListFields = 2;
+}
+
+public partial class MainForm
+{
+    private FieldBinding[] TicketFields() => new FieldBinding[]
+    {
+        new("title", "Название", FieldKind.Text, input_title, 200, 0m, false, null),
+        new("author", "Автор", FieldKind.Text, input_author, 200, 0m, false, null),
+        new("deposit", "Залог, руб.", FieldKind.Amount, input_deposit, 0, 0m, false, null),
+        new("rental_cost", "Стоимость проката, руб.", FieldKind.Amount, input_rental_cost, 0, 0.01m, false, null),
+        new("genre", "Жанр", FieldKind.Text, input_genre, 100, 0m, false, null),
+    };
+}

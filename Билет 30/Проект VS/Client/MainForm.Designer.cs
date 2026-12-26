@@ -1,0 +1,250 @@
+﻿#nullable enable
+using System.ComponentModel;
+
+namespace PM03.Client;
+
+public partial class MainForm
+{
+    private IContainer? components;
+    private ListBox listRecords = null!;
+    private Button buttonAdd = null!, buttonSave = null!, buttonDelete = null!, buttonRefresh = null!, buttonClose = null!;
+    private Button buttonPhoto = null!, buttonClearPhoto = null!;
+    private MenuStrip menu = null!;
+    private ToolStripMenuItem menuRecord = null!, menuAdd = null!, menuSave = null!, menuDelete = null!, menuRefresh = null!, menuClose = null!;
+    private GroupBox card = null!, records = null!;
+    private Label mode = null!, status = null!;
+    private ComboBox input_route_id = null!;
+    private Label label_route_id = null!;
+    private ComboBox input_client_id = null!;
+    private Label label_client_id = null!;
+    private DateTimePicker input_departure_date = null!;
+    private Label label_departure_date = null!;
+    private TextBox input_quantity = null!;
+    private Label label_quantity = null!;
+    private TextBox input_discount = null!;
+    private Label label_discount = null!;
+    private PictureBox picturePhoto = null!;
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) components?.Dispose();
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        components = new Container();
+        listRecords = new ListBox();
+        buttonAdd = new Button();
+        buttonSave = new Button();
+        buttonDelete = new Button();
+        buttonRefresh = new Button();
+        buttonClose = new Button();
+        buttonPhoto = new Button();
+        buttonClearPhoto = new Button();
+        menu = new MenuStrip();
+        menuRecord = new ToolStripMenuItem();
+        menuAdd = new ToolStripMenuItem();
+        menuSave = new ToolStripMenuItem();
+        menuDelete = new ToolStripMenuItem();
+        menuRefresh = new ToolStripMenuItem();
+        menuClose = new ToolStripMenuItem();
+        card = new GroupBox();
+        records = new GroupBox();
+        mode = new Label();
+        status = new Label();
+        input_route_id = new ComboBox();
+        label_route_id = new Label();
+        input_client_id = new ComboBox();
+        label_client_id = new Label();
+        input_departure_date = new DateTimePicker();
+        label_departure_date = new Label();
+        input_quantity = new TextBox();
+        label_quantity = new Label();
+        input_discount = new TextBox();
+        label_discount = new Label();
+        picturePhoto = new PictureBox();
+        SuspendLayout();
+        card.SuspendLayout();
+        records.SuspendLayout();
+        menu.SuspendLayout();
+        ((ISupportInitialize)picturePhoto).BeginInit();
+
+        menu.Name = "menu";
+        menuRecord.Text = "Запись";
+        menuAdd.Text = "Добавить";
+        menuSave.Text = "Сохранить";
+        menuDelete.Text = "Удалить";
+        menuRefresh.Text = "Обновить список";
+        menuClose.Text = "Закрыть";
+        menuAdd.Click += buttonAdd_Click;
+        menuSave.Click += buttonSave_Click;
+        menuDelete.Click += buttonDelete_Click;
+        menuRefresh.Click += buttonRefresh_Click;
+        menuClose.Click += buttonClose_Click;
+        menuRecord.DropDownItems.AddRange(new ToolStripItem[] { menuAdd, menuSave, menuDelete, menuRefresh, menuClose });
+        menu.Items.Add(menuRecord);
+
+        records.Name = "records";
+        records.Text = "Записи";
+        records.Location = new Point(12, 39);
+        records.Size = new Size(306, 445);
+        records.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Bottom;
+        listRecords.Name = "listRecords";
+        listRecords.Location = new Point(12, 25);
+        listRecords.Size = new Size(280, 406);
+        listRecords.HorizontalScrollbar = true;
+        listRecords.IntegralHeight = false;
+        listRecords.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Bottom | AnchorStyles.Right;
+        listRecords.SelectedIndexChanged += listRecords_SelectedIndexChanged;
+        records.Controls.Add(listRecords);
+
+        card.Name = "card";
+        card.Text = "Карточка записи";
+        card.Location = new Point(330, 39);
+        card.Size = new Size(514, 445);
+        card.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+        mode.Name = "mode";
+        mode.Text = "Запись";
+        mode.AutoSize = true;
+        mode.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        mode.Location = new Point(15, 25);
+        card.Controls.Add(mode);
+        // Маршрут
+        label_route_id.Name = "label_route_id";
+        label_route_id.Text = "Маршрут";
+        label_route_id.Location = new Point(15, 67);
+        label_route_id.Size = new Size(215, 30);
+        card.Controls.Add(label_route_id);
+        input_route_id.Name = "input_route_id";
+        input_route_id.Location = new Point(231, 63);
+        input_route_id.Size = new Size(264, 28);
+        input_route_id.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_route_id.DropDownStyle = ComboBoxStyle.DropDownList;
+        card.Controls.Add(input_route_id);
+        // Клиент
+        label_client_id.Name = "label_client_id";
+        label_client_id.Text = "Клиент";
+        label_client_id.Location = new Point(15, 107);
+        label_client_id.Size = new Size(215, 30);
+        card.Controls.Add(label_client_id);
+        input_client_id.Name = "input_client_id";
+        input_client_id.Location = new Point(231, 103);
+        input_client_id.Size = new Size(264, 28);
+        input_client_id.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_client_id.DropDownStyle = ComboBoxStyle.DropDownList;
+        card.Controls.Add(input_client_id);
+        // Дата отправления
+        label_departure_date.Name = "label_departure_date";
+        label_departure_date.Text = "Дата отправления";
+        label_departure_date.Location = new Point(15, 147);
+        label_departure_date.Size = new Size(215, 30);
+        card.Controls.Add(label_departure_date);
+        input_departure_date.Name = "input_departure_date";
+        input_departure_date.Location = new Point(231, 143);
+        input_departure_date.Size = new Size(264, 28);
+        input_departure_date.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_departure_date.Format = DateTimePickerFormat.Custom;
+        input_departure_date.CustomFormat = "yyyy-MM-dd";
+        input_departure_date.ShowCheckBox = true;
+        input_departure_date.Checked = false;
+        card.Controls.Add(input_departure_date);
+        // Количество путёвок
+        label_quantity.Name = "label_quantity";
+        label_quantity.Text = "Количество путёвок";
+        label_quantity.Location = new Point(15, 187);
+        label_quantity.Size = new Size(215, 30);
+        card.Controls.Add(label_quantity);
+        input_quantity.Name = "input_quantity";
+        input_quantity.Location = new Point(231, 183);
+        input_quantity.Size = new Size(264, 28);
+        input_quantity.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_quantity.MaxLength = 32;
+        card.Controls.Add(input_quantity);
+        // Скидка, %
+        label_discount.Name = "label_discount";
+        label_discount.Text = "Скидка, %";
+        label_discount.Location = new Point(15, 227);
+        label_discount.Size = new Size(215, 30);
+        card.Controls.Add(label_discount);
+        input_discount.Name = "input_discount";
+        input_discount.Location = new Point(231, 223);
+        input_discount.Size = new Size(264, 28);
+        input_discount.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_discount.MaxLength = 32;
+        card.Controls.Add(input_discount);
+        buttonPhoto.Name = "buttonPhoto";
+        buttonPhoto.Text = "Выбрать BMP…";
+        buttonPhoto.Click += buttonPhoto_Click;
+        buttonClearPhoto.Name = "buttonClearPhoto";
+        buttonClearPhoto.Text = "Убрать фото";
+        buttonClearPhoto.Click += buttonClearPhoto_Click;
+
+        buttonAdd.Name = "buttonAdd";
+        buttonAdd.Text = "Добавить";
+        buttonAdd.Location = new Point(12, 498);
+        buttonAdd.Size = new Size(115, 36);
+        buttonAdd.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonAdd.Click += buttonAdd_Click;
+        buttonSave.Name = "buttonSave";
+        buttonSave.Text = "Сохранить";
+        buttonSave.Location = new Point(137, 498);
+        buttonSave.Size = new Size(115, 36);
+        buttonSave.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonSave.Click += buttonSave_Click;
+        buttonDelete.Name = "buttonDelete";
+        buttonDelete.Text = "Удалить";
+        buttonDelete.Location = new Point(262, 498);
+        buttonDelete.Size = new Size(115, 36);
+        buttonDelete.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonDelete.Click += buttonDelete_Click;
+        buttonRefresh.Name = "buttonRefresh";
+        buttonRefresh.Text = "Обновить";
+        buttonRefresh.Location = new Point(387, 498);
+        buttonRefresh.Size = new Size(115, 36);
+        buttonRefresh.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonRefresh.Click += buttonRefresh_Click;
+        buttonClose.Name = "buttonClose";
+        buttonClose.Text = "Закрыть";
+        buttonClose.Location = new Point(728, 498);
+        buttonClose.Size = new Size(116, 36);
+        buttonClose.Anchor = AnchorStyles.Right | AnchorStyles.Bottom;
+        buttonClose.Click += buttonClose_Click;
+
+        status.Name = "status";
+        status.Text = "Подключение к API...";
+        status.Location = new Point(12, 551);
+        status.Size = new Size(832, 54);
+        status.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        Font = new Font("Segoe UI", 9F);
+        ClientSize = new Size(856, 617);
+        MinimumSize = new Size(872, 656);
+        StartPosition = FormStartPosition.CenterScreen;
+        MainMenuStrip = menu;
+        Name = "MainForm";
+        Text = "Билет 30 / Туристическая фирма / Путёвки";
+        Controls.Add(records);
+        Controls.Add(card);
+        Controls.Add(buttonAdd);
+        Controls.Add(buttonSave);
+        Controls.Add(buttonDelete);
+        Controls.Add(buttonRefresh);
+        Controls.Add(buttonClose);
+        Controls.Add(status);
+        Controls.Add(menu);
+        AcceptButton = buttonSave;
+        Shown += MainForm_Shown;
+        FormClosing += MainForm_FormClosing;
+        FormClosed += MainForm_FormClosed;
+        ((ISupportInitialize)picturePhoto).EndInit();
+        card.ResumeLayout(false);
+        card.PerformLayout();
+        records.ResumeLayout(false);
+        menu.ResumeLayout(false);
+        menu.PerformLayout();
+        ResumeLayout(false);
+        PerformLayout();
+    }
+}

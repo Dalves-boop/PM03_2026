@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "PM03.Bilet01.Client/1.0.0": {
+        "runtime": {
+          "PM03.Bilet01.Client.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PM03.Bilet01.Client/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,252 @@
+﻿#nullable enable
+using System.ComponentModel;
+
+namespace PM03.Client;
+
+public partial class MainForm
+{
+    private IContainer? components;
+    private ListBox listRecords = null!;
+    private Button buttonAdd = null!, buttonSave = null!, buttonDelete = null!, buttonRefresh = null!, buttonClose = null!;
+    private Button buttonPhoto = null!, buttonClearPhoto = null!;
+    private MenuStrip menu = null!;
+    private ToolStripMenuItem menuRecord = null!, menuAdd = null!, menuSave = null!, menuDelete = null!, menuRefresh = null!, menuClose = null!;
+    private GroupBox card = null!, records = null!;
+    private Label mode = null!, status = null!;
+    private TextBox input_brand = null!;
+    private Label label_brand = null!;
+    private TextBox input_cost = null!;
+    private Label label_cost = null!;
+    private TextBox input_rental_cost = null!;
+    private Label label_rental_cost = null!;
+    private TextBox input_type = null!;
+    private Label label_type = null!;
+    private PictureBox picturePhoto = null!;
+    private Label label_photo = null!;
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) components?.Dispose();
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        components = new Container();
+        listRecords = new ListBox();
+        buttonAdd = new Button();
+        buttonSave = new Button();
+        buttonDelete = new Button();
+        buttonRefresh = new Button();
+        buttonClose = new Button();
+        buttonPhoto = new Button();
+        buttonClearPhoto = new Button();
+        menu = new MenuStrip();
+        menuRecord = new ToolStripMenuItem();
+        menuAdd = new ToolStripMenuItem();
+        menuSave = new ToolStripMenuItem();
+        menuDelete = new ToolStripMenuItem();
+        menuRefresh = new ToolStripMenuItem();
+        menuClose = new ToolStripMenuItem();
+        card = new GroupBox();
+        records = new GroupBox();
+        mode = new Label();
+        status = new Label();
+        input_brand = new TextBox();
+        label_brand = new Label();
+        input_cost = new TextBox();
+        label_cost = new Label();
+        input_rental_cost = new TextBox();
+        label_rental_cost = new Label();
+        input_type = new TextBox();
+        label_type = new Label();
+        picturePhoto = new PictureBox();
+        label_photo = new Label();
+        SuspendLayout();
+        card.SuspendLayout();
+        records.SuspendLayout();
+        menu.SuspendLayout();
+        ((ISupportInitialize)picturePhoto).BeginInit();
+
+        menu.Name = "menu";
+        menuRecord.Text = "Запись";
+        menuAdd.Text = "Добавить";
+        menuSave.Text = "Сохранить";
+        menuDelete.Text = "Удалить";
+        menuRefresh.Text = "Обновить список";
+        menuClose.Text = "Закрыть";
+        menuAdd.Click += buttonAdd_Click;
+        menuSave.Click += buttonSave_Click;
+        menuDelete.Click += buttonDelete_Click;
+        menuRefresh.Click += buttonRefresh_Click;
+        menuClose.Click += buttonClose_Click;
+        menuRecord.DropDownItems.AddRange(new ToolStripItem[] { menuAdd, menuSave, menuDelete, menuRefresh, menuClose });
+        menu.Items.Add(menuRecord);
+
+        records.Name = "records";
+        records.Text = "Записи";
+        records.Location = new Point(12, 39);
+        records.Size = new Size(306, 445);
+        records.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Bottom;
+        listRecords.Name = "listRecords";
+        listRecords.Location = new Point(12, 25);
+        listRecords.Size = new Size(280, 406);
+        listRecords.HorizontalScrollbar = true;
+        listRecords.IntegralHeight = false;
+        listRecords.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Bottom | AnchorStyles.Right;
+        listRecords.SelectedIndexChanged += listRecords_SelectedIndexChanged;
+        records.Controls.Add(listRecords);
+
+        card.Name = "card";
+        card.Text = "Карточка записи";
+        card.Location = new Point(330, 39);
+        card.Size = new Size(514, 445);
+        card.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+        mode.Name = "mode";
+        mode.Text = "Запись";
+        mode.AutoSize = true;
+        mode.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        mode.Location = new Point(15, 25);
+        card.Controls.Add(mode);
+        // Марка
+        label_brand.Name = "label_brand";
+        label_brand.Text = "Марка";
+        label_brand.Location = new Point(15, 67);
+        label_brand.Size = new Size(215, 30);
+        card.Controls.Add(label_brand);
+        input_brand.Name = "input_brand";
+        input_brand.Location = new Point(231, 63);
+        input_brand.Size = new Size(264, 28);
+        input_brand.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_brand.MaxLength = 100;
+        card.Controls.Add(input_brand);
+        // Полная стоимость, руб.
+        label_cost.Name = "label_cost";
+        label_cost.Text = "Полная стоимость, руб.";
+        label_cost.Location = new Point(15, 107);
+        label_cost.Size = new Size(215, 30);
+        card.Controls.Add(label_cost);
+        input_cost.Name = "input_cost";
+        input_cost.Location = new Point(231, 103);
+        input_cost.Size = new Size(264, 28);
+        input_cost.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_cost.MaxLength = 32;
+        card.Controls.Add(input_cost);
+        // Стоимость проката, руб.
+        label_rental_cost.Name = "label_rental_cost";
+        label_rental_cost.Text = "Стоимость проката, руб.";
+        label_rental_cost.Location = new Point(15, 147);
+        label_rental_cost.Size = new Size(215, 30);
+        card.Controls.Add(label_rental_cost);
+        input_rental_cost.Name = "input_rental_cost";
+        input_rental_cost.Location = new Point(231, 143);
+        input_rental_cost.Size = new Size(264, 28);
+        input_rental_cost.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_rental_cost.MaxLength = 32;
+        card.Controls.Add(input_rental_cost);
+        // Тип автомобиля
+        label_type.Name = "label_type";
+        label_type.Text = "Тип автомобиля";
+        label_type.Location = new Point(15, 187);
+        label_type.Size = new Size(215, 30);
+        card.Controls.Add(label_type);
+        input_type.Name = "input_type";
+        input_type.Location = new Point(231, 183);
+        input_type.Size = new Size(264, 28);
+        input_type.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        input_type.MaxLength = 80;
+        card.Controls.Add(input_type);
+        // Фотография
+        label_photo.Name = "label_photo";
+        label_photo.Text = "Фотография";
+        label_photo.Location = new Point(15, 227);
+        label_photo.Size = new Size(215, 30);
+        card.Controls.Add(label_photo);
+        picturePhoto.Name = "picturePhoto";
+        picturePhoto.Location = new Point(231, 223);
+        picturePhoto.Size = new Size(150, 125);
+        picturePhoto.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        picturePhoto.BorderStyle = BorderStyle.FixedSingle;
+        picturePhoto.SizeMode = PictureBoxSizeMode.Zoom;
+        buttonPhoto.Location = new Point(390, 228);
+        buttonPhoto.Size = new Size(111, 30);
+        buttonClearPhoto.Location = new Point(390, 269);
+        buttonClearPhoto.Size = new Size(111, 30);
+        card.Controls.Add(buttonPhoto);
+        card.Controls.Add(buttonClearPhoto);
+        card.Controls.Add(picturePhoto);
+        buttonPhoto.Name = "buttonPhoto";
+        buttonPhoto.Text = "Выбрать BMP…";
+        buttonPhoto.Click += buttonPhoto_Click;
+        buttonClearPhoto.Name = "buttonClearPhoto";
+        buttonClearPhoto.Text = "Убрать фото";
+        buttonClearPhoto.Click += buttonClearPhoto_Click;
+
+        buttonAdd.Name = "buttonAdd";
+        buttonAdd.Text = "Добавить";
+        buttonAdd.Location = new Point(12, 498);
+        buttonAdd.Size = new Size(115, 36);
+        buttonAdd.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonAdd.Click += buttonAdd_Click;
+        buttonSave.Name = "buttonSave";
+        buttonSave.Text = "Сохранить";
+        buttonSave.Location = new Point(137, 498);
+        buttonSave.Size = new Size(115, 36);
+        buttonSave.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonSave.Click += buttonSave_Click;
+        buttonDelete.Name = "buttonDelete";
+        buttonDelete.Text = "Удалить";
+        buttonDelete.Location = new Point(262, 498);
+        buttonDelete.Size = new Size(115, 36);
+        buttonDelete.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonDelete.Click += buttonDelete_Click;
+        buttonRefresh.Name = "buttonRefresh";
+        buttonRefresh.Text = "Обновить";
+        buttonRefresh.Location = new Point(387, 498);
+        buttonRefresh.Size = new Size(115, 36);
+        buttonRefresh.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
+        buttonRefresh.Click += buttonRefresh_Click;
+        buttonClose.Name = "buttonClose";
+        buttonClose.Text = "Закрыть";
+        buttonClose.Location = new Point(728, 498);
+        buttonClose.Size = new Size(116, 36);
+        buttonClose.Anchor = AnchorStyles.Right | AnchorStyles.Bottom;
+        buttonClose.Click += buttonClose_Click;
+
+        status.Name = "status";
+        status.Text = "Подключение к API...";
+        status.Location = new Point(12, 551);
+        status.Size = new Size(832, 54);
+        status.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        Font = new Font("Segoe UI", 9F);
+        ClientSize = new Size(856, 617);
+        MinimumSize = new Size(872, 656);
+        StartPosition = FormStartPosition.CenterScreen;
+        MainMenuStrip = menu;
+        Name = "MainForm";
+        Text = "Билет 21 / Прокат автомобилей / Автомобили";
+        Controls.Add(records);
+        Controls.Add(card);
+        Controls.Add(buttonAdd);
+        Controls.Add(buttonSave);
+        Controls.Add(buttonDelete);
+        Controls.Add(buttonRefresh);
+        Controls.Add(buttonClose);
+        Controls.Add(status);
+        Controls.Add(menu);
+        AcceptButton = buttonSave;
+        Shown += MainForm_Shown;
+        FormClosing += MainForm_FormClosing;
+        FormClosed += MainForm_FormClosed;
+        ((ISupportInitialize)picturePhoto).EndInit();
+        card.ResumeLayout(false);
+        card.PerformLayout();
+        records.ResumeLayout(false);
+        menu.ResumeLayout(false);
+        menu.PerformLayout();
+        ResumeLayout(false);
+        PerformLayout();
+    }
+}

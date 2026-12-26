@@ -1,0 +1,573 @@
+﻿{
+  "info": {
+    "_postman_id": "905b019b-d180-5537-af72-5b2429b206c6",
+    "name": "ПМ.03 · Билет 27 · Переговоры",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Отдельный ASP.NET Core API билета 27 со Swagger. Откройте его решение в папке «Проект VS», запустите профиль «API и клиент». Коллекция включает запись и удаление: запускайте только на отдельной тестовой базе, не на общей учебной БД. Запускайте по порядку. Удаляется только запись, которую создал этот прогон."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:19027",
+      "type": "string"
+    },
+    {
+      "key": "newId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Готовность сервера",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"newId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Номер билета\", () => pm.expect(body.ticket).to.equal(27));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "02. Список: Переговоры",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Список записей\", () => pm.expect(body).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "03. Справочник: Абоненты",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lookups/subscribers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lookups",
+            "subscribers"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Есть идентификатор и подпись\", () => { pm.expect(body).to.be.an(\"array\").and.not.empty; pm.expect(body[0]).to.have.keys(\"id\",\"name\"); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "04. Справочник: Города",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lookups/cities",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lookups",
+            "cities"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Есть идентификатор и подпись\", () => { pm.expect(body).to.be.an(\"array\").and.not.empty; pm.expect(body[0]).to.have.keys(\"id\",\"name\"); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "05. Создать: Переговоры",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subscriber_id\": 1,\n  \"city_id\": 2,\n  \"date\": \"2026-03-19\",\n  \"minutes\": 12,\n  \"time_of_day\": \"night\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"newId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test(\"Выдан числовой id\", () => pm.expect(body.id).to.be.a(\"number\").greaterThan(0));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"newId\", String(body.id));",
+              "pm.test(\"Сервер сохранил переданные поля\", () => pm.expect(body).to.deep.include(JSON.parse(pm.request.body.raw)));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "06. Прочитать только что созданную запись",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls/{{newId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls",
+            "{{newId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9][0-9]*$/.test(String(pm.collectionVariables.get(\"newId\") || \"\"))) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Тот же id\", () => pm.expect(body.id).to.equal(Number(pm.collectionVariables.get(\"newId\"))));",
+              "pm.test(\"Поле subscriber_id сохранено\", () => pm.expect(body.subscriber_id).to.equal(1));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "07. Изменить эту же запись",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls/{{newId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls",
+            "{{newId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subscriber_id\": 1,\n  \"city_id\": 2,\n  \"date\": \"2026-03-19\",\n  \"minutes\": 15,\n  \"time_of_day\": \"night\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9][0-9]*$/.test(String(pm.collectionVariables.get(\"newId\") || \"\"))) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Тот же id\", () => pm.expect(body.id).to.equal(Number(pm.collectionVariables.get(\"newId\"))));",
+              "pm.test(\"После обновления\", () => pm.expect(body).to.deep.include(JSON.parse(pm.request.body.raw)));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "08. Невалидные данные",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subscriber_id\": 1,\n  \"city_id\": 2,\n  \"date\": \"2026-03-19\",\n  \"minutes\": 0,\n  \"time_of_day\": \"night\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const body = pm.response.json();",
+              "pm.test(\"Понятное сообщение ошибки\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "09. Несуществующее значение: Абонент",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subscriber_id\": 2147483647,\n  \"city_id\": 2,\n  \"date\": \"2026-03-19\",\n  \"minutes\": 12,\n  \"time_of_day\": \"night\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const body = pm.response.json();",
+              "pm.test(\"Понятное сообщение ошибки\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "10. Неизвестный идентификатор",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls/2147483647",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls",
+            "2147483647"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();",
+              "pm.test(\"Понятное сообщение ошибки\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "11. Удалить только созданную в сценарии запись",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls/{{newId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls",
+            "{{newId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9][0-9]*$/.test(String(pm.collectionVariables.get(\"newId\") || \"\"))) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Тот же id\", () => pm.expect(body.id).to.equal(Number(pm.collectionVariables.get(\"newId\"))));",
+              "pm.test(\"Удаление подтверждено\", () => pm.expect(body.deleted).to.equal(true));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "12. Запись больше не доступна",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calls/{{newId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calls",
+            "{{newId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!/^[1-9][0-9]*$/.test(String(pm.collectionVariables.get(\"newId\") || \"\"))) { pm.execution.skipRequest(); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();",
+              "pm.test(\"Понятное сообщение ошибки\", () => pm.expect(body.error).to.be.a(\"string\").and.not.empty);",
+              "pm.collectionVariables.unset(\"newId\");"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}
